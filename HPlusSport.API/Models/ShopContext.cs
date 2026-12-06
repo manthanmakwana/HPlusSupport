@@ -12,8 +12,6 @@ namespace HPlusSport.API.Models
                 .HasMany(c => c.Products)
                 .WithOne(a => a.Category)
                 .HasForeignKey(a => a.CategoryId);
-
-            modelBuilder.Seed();
         }
 
         public DbSet<Product> Products { get; set; }

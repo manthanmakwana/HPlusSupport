@@ -1,4 +1,5 @@
-﻿using HPlusSport.API.Features.Products.Commands;
+﻿using System.Globalization;
+using HPlusSport.API.Features.Products.Commands;
 using HPlusSport.API.Features.Products.Queries;
 using HPlusSport.API.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -95,9 +96,23 @@ namespace HPlusSport.API.Controllers
             return Ok(products[0]);
         }
 
-        [HttpPost("Delete")]
-        public async Task<ActionResult> DeleteMultiple([FromQuery] int[] ids, CancellationToken cancellationToken)
+        [HttpDelete]
+        public async Task<ActionResult> DeleteMultiple([FromQuery(Name = "ids")] string[]? queryIds, CancellationToken cancellationToken)
         {
+            var ids = new List<int>();
+            foreach (var queryId in queryIds ?? [])
+            {
+                foreach (var value in queryId.Split(',', StringSplitOptions.TrimEntries))
+                {
+                    if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id))
+                    {
+                        return BadRequest("Each id must be a valid integer.");
+                    }
+
+                    ids.Add(id);
+                }
+            }
+
             var products = await _deleteProducts.Handle(ids, cancellationToken);
             if (products == null)
             {
