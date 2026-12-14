@@ -1,5 +1,6 @@
 using HPlusSport.API.Features.Products.Commands;
 using HPlusSport.API.Features.Products.Queries;
+using HPlusSport.API.Features.Categories.Queries;
 using HPlusSport.API.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +20,7 @@ builder.Services.AddDbContext<ShopContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
 builder.Services.AddScoped<GetAllProductsQueryHandler>();
+builder.Services.AddScoped<GetAllCategoriesQueryHandler>();
 builder.Services.AddScoped<GetProductByIdQueryHandler>();
 builder.Services.AddScoped<GetAvailableProductsQueryHandler>();
 builder.Services.AddScoped<CreateProductCommandHandler>();
